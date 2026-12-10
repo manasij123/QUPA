@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UGC NET Dance PYQ অনুশীলন</title>
+<meta name="claude:search" content="An interactive practice site for UGC NET Performing Arts (Dance) previous-year questions. Pick a year, switch between the whole paper and Dance-only questions, and answer each question shown in both English and Bangla; wrong choices turn red and the right one green. A second view lists every question in both languages with its answer and a short explanation, like a bilingual question bank.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Tiro+Bangla&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm study companion for an exam aspirant, warm but exact
+   IDEA: a dancer's practice notebook — alta-red margin, one card per question
+   PICTURE: the live question card is the picture
+   COLOUR and TYPE: alta red #9b1b30 dominant, white page, turmeric #d99a00 accent; Hind Siliguri + Tiro Bangla titles
+   LAYOUT: sticky control bar, then card; English and Bangla side by side above 760px, stacked below */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#16110f);--ink:light-dark(#1f1a17,#f1e9e4);--mut:light-dark(#6b605a,#b3a59d);--line:light-dark(#eadfd9,#3a2e29);--red:#9b1b30;--redbg:light-dark(#fbe9ec,#3d151c);--gold:#d99a00;--ok:light-dark(#1d7a46,#5fd296);--okbg:light-dark(#e6f6ec,#123522);--bad:light-dark(#c62828,#ff7b7b);--badbg:light-dark(#fdecec,#3d1616);--card:light-dark(#fff,#1f1815)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Hind Siliguri",system-ui,sans-serif;overflow-x:clip}
+button,select,input{font:inherit;color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:0 max(4vw,14px)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header.top{background:var(--red);color:#fff;padding:18px 0 14px}
+header.top h1{font:400 clamp(26px,4vw,40px)/1.1 "Tiro Bangla",serif;margin:0;text-wrap:balance}
+header.top p{margin:4px 0 0;opacity:.88;font-size:15px}
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:10px 0}
+.bar .wrap{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.ctl{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.ctl label{font-size:13px;color:var(--mut)}
+select{min-height:44px;padding:0 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);font-size:16px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.seg button{min-height:44px;padding:0 14px;border:0;background:var(--card);cursor:pointer;font-size:15px}
+.seg button[aria-pressed=true]{background:var(--red);color:#fff}
+.seg button:focus-visible,select:focus-visible,.opt:focus-visible,.nav button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.score{margin-left:auto;display:flex;gap:12px;font-size:14px;color:var(--mut);flex-wrap:wrap}
+.score b{color:var(--ink)}
+.score .c b{color:var(--ok)}.score .w b{color:var(--bad)}
+</style>
+<header class="top"><div class="wrap">
+  <h1>UGC NET পারফর্মিং আর্টস — Dance প্রশ্ন অনুশীলন</h1>
+  <p>বছর বেছে নিন · পুরো প্রশ্নপত্র বা শুধু Dance · English ও বাংলায় প্রশ্ন</p>
+</div></header>
+<div class="bar"><div class="wrap">
+  <div class="ctl"><label for="yr">বছর</label><select id="yr"></select></div>
+  <div class="ctl seg" role="group" aria-label="Question set">
+    <button id="fAll" aria-pressed="false">পুরো প্রশ্নপত্র</button>
+    <button id="fDance" aria-pressed="true">শুধু Dance</button>
+  </div>
+  <div class="ctl seg" role="group" aria-label="Mode">
+    <button id="mPrac" aria-pressed="true">অনুশীলন</button>
+    <button id="mStudy" aria-pressed="false">উত্তর সহ</button>
+  </div>
+  <div class="score" id="score"></div>
+</div></div>
+
+<style>
+main{padding:18px 0 60px}
+.note-top{font-size:14px;color:var(--mut);margin:0 0 12px}
+.grid{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 16px}
+.grid button{width:40px;height:40px;border-radius:8px;border:1px solid var(--line);background:var(--card);cursor:pointer;font-size:14px}
+.grid button.cur{border:2px solid var(--red);font-weight:700}
+.grid button.c{background:var(--okbg);border-color:var(--ok)}
+.grid button.w{background:var(--badbg);border-color:var(--bad)}
+.card{background:var(--card);border:1px solid var(--line);border-left:6px solid var(--red);border-radius:14px;padding:clamp(14px,2.4vw,26px);box-shadow:0 6px 24px -14px rgba(80,20,30,.35)}
+.qh{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.qh .no{font:400 28px/1 "Tiro Bangla",serif;color:var(--red)}
+.tag{font-size:12px;padding:3px 9px;border-radius:99px;background:var(--redbg);color:var(--red)}
+.tag.v{background:light-dark(#fff4d6,#3a2c08);color:light-dark(#8a5a00,#ffcf5a)}
+.two{display:grid;grid-template-columns:1fr;gap:14px}
+@media(min-width:760px){.two{grid-template-columns:1fr 1fr}}
+.lang{font-size:12px;color:var(--mut);margin-bottom:2px}
+.qt{white-space:pre-line;font-size:17px}
+.qt.bn{font-size:17.5px}
+details.pas{margin:0 0 14px;border:1px dashed var(--line);border-radius:10px;padding:8px 12px}
+details.pas summary{cursor:pointer;color:var(--red);font-weight:600;min-height:32px}
+details.pas .two{margin-top:8px;font-size:15px;white-space:pre-line}
+.opts{display:grid;gap:10px;margin-top:16px}
+.opt{display:grid;grid-template-columns:34px 1fr;gap:10px;align-items:start;text-align:left;width:100%;min-height:52px;padding:10px 12px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);cursor:pointer;transition:background .15s,border-color .15s}
+.opt:hover:not(:disabled){border-color:var(--red)}
+.opt .k{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--redbg);color:var(--red);font-weight:700}
+.opt .e{display:block}.opt .b{display:block;color:var(--mut);font-size:15.5px}
+.opt.ok{background:var(--okbg);border-color:var(--ok)}.opt.ok .k{background:var(--ok);color:#fff}
+.opt.bad{background:var(--badbg);border-color:var(--bad)}.opt.bad .k{background:var(--bad);color:#fff}
+.opt:disabled{cursor:default}
+.res{margin-top:14px;padding:12px 14px;border-radius:12px;font-size:15.5px}
+.res.ok{background:var(--okbg)}.res.bad{background:var(--badbg)}.res.na{background:light-dark(#fff4d6,#3a2c08)}
+.res b{display:block;margin-bottom:2px}
+.nav{display:flex;justify-content:space-between;gap:10px;margin-top:16px;flex-wrap:wrap}
+.nav button{min-height:46px;padding:0 18px;border-radius:12px;border:1px solid var(--line);background:var(--card);cursor:pointer;font-size:16px}
+.nav .pri{background:var(--red);color:#fff;border-color:var(--red)}
+.empty{padding:40px 20px;text-align:center;color:var(--mut);border:1px dashed var(--line);border-radius:14px}
+.study .card{margin-bottom:14px}
+.study .ans{margin-top:10px}
+.tools{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px}
+.tools input{min-height:44px;flex:1 1 220px;padding:0 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);font-size:16px}
+.tools button{min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:10px;background:var(--card);cursor:pointer}
+.sec-h{font:400 22px/1.2 "Tiro Bangla",serif;color:var(--red);margin:22px 0 10px;border-bottom:2px solid var(--red);padding-bottom:4px}
+</style>
+<main><div class="wrap">
+  <p class="note-top" id="status">লোড হচ্ছে…</p>
+  <div id="view"></div>
+</div></main>
+
+<script>
+{
+const YEARS=[
+ {id:"2018",label:"2018 (July) — Dance Paper II",ready:true},
+ {id:"2019",label:"2019 (20 June, Shift 2) — official key",ready:true},
+ {id:"2020",label:"2020 (29 Sep, Shift 2)",ready:true},
+ {id:"2021",label:"2021 (Nov, Shift 2)",ready:true},
+ {id:"2024",label:"2024",ready:true},
+ {id:"2025d",label:"Dec 2025 (7 Jan 2026)",ready:true},
+ {id:"2025j",label:"June 2025 (25 June, Shift 2)",ready:false}
+];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const BN="০১২৩৪৫৬৭৮৯";const bnNum=n=>String(n).replace(/\d/g,d=>BN[d]);
+let st={year:"2021",filter:"dance",mode:"prac",idx:0};
+try{Object.assign(st,JSON.parse(localStorage.getItem("pyq-ui")||"{}"))}catch(e){}
+let data=null,list=[],answers={};
+const cache={};
+function saveUI(){try{localStorage.setItem("pyq-ui",JSON.stringify(st))}catch(e){}}
+function loadAns(){try{answers=JSON.parse(localStorage.getItem("pyq-ans-"+st.year)||"{}")}catch(e){answers={}}}
+function saveAns(){try{localStorage.setItem("pyq-ans-"+st.year,JSON.stringify(answers))}catch(e){}}
+
+$("yr").innerHTML=YEARS.map(y=>`<option value="${y.id}">${esc(y.label)}${y.ready?"":" — শীঘ্রই আসছে"}</option>`).join("");
+
+async function loadYear(){
+  const y=YEARS.find(y=>y.id===st.year)||YEARS[3];st.year=y.id;$("yr").value=y.id;
+  loadAns();
+  if(!y.ready){data=null;list=[];render();return}
+  $("status").textContent="লোড হচ্ছে…";
+  try{
+    if(!cache[y.id]){const r=await fetch("data/"+y.id+".json");if(!r.ok)throw 0;cache[y.id]=await r.json()}
+    data=cache[y.id];
+  }catch(e){data=null}
+  build();render();
+}
+function build(){
+  list=[];if(!data)return;
+  for(const s of data.sections){
+    if(st.filter==="dance"&&!s.dance)continue;
+    for(const q of s.qs)list.push({s,q,key:s.id+"-"+q.n});
+  }
+  if(st.idx>=list.length)st.idx=0;
+}
+function scoreBar(){
+  let c=0,w=0;for(const it of list){const a=answers[it.key];if(a==null)continue;if(it.q.a==null)continue;a===it.q.a?c++:w++}
+  $("score").innerHTML=list.length?`<span>মোট <b>${bnNum(list.length)}</b></span><span class="c">সঠিক <b>${bnNum(c)}</b></span><span class="w">ভুল <b>${bnNum(w)}</b></span>`:"";
+}
+function passageHTML(it){
+  const p=it.q.p&&it.s.passages&&it.s.passages[it.q.p];if(!p)return"";
+  return `<details class="pas" ${st.mode==="study"?"":"open"}><summary>অনুচ্ছেদ / Passage পড়ুন</summary><div class="two"><div><div class="lang">English</div>${esc(p.en)}</div><div><div class="lang">বাংলা</div>${esc(p.bn)}</div></div></details>`;
+}
+function head(it){
+  return `<div class="qh"><span class="no">প্রশ্ন ${bnNum(it.q.n)}</span><span class="tag">${esc(it.s.bn)}</span>${it.q.v?'<span class="tag v">যাচাই করুন · Verify</span>':""}</div>`;
+}
+function qBody(it){
+  return `<div class="two"><div><div class="lang">English</div><div class="qt">${esc(it.q.en.q)}</div></div><div><div class="lang">বাংলা</div><div class="qt bn">${esc(it.q.bn.q)}</div></div></div>`;
+}
+function optBtn(it,i,cls,dis){
+  return `<button class="opt ${cls}" data-i="${i+1}" ${dis?"disabled":""}><span class="k">${i+1}</span><span><span class="e">${esc(it.q.en.o[i])}</span><span class="b">${esc(it.q.bn.o[i])}</span></span></button>`;
+}
+function resHTML(it,chosen){
+  const q=it.q;
+  if(q.a==null)return `<div class="res na"><b>উত্তর নিশ্চিত নয় · Answer not confirmed</b>${esc(q.note.bn)}<br>${esc(q.note.en)}</div>`;
+  const ok=chosen===q.a;
+  return `<div class="res ${ok?"ok":"bad"}"><b>${ok?"সঠিক! · Correct":"ভুল · Wrong"} — সঠিক উত্তর (${q.a})</b>${esc(q.note.bn)}<br>${esc(q.note.en)}</div>`;
+}
+function render(){
+  scoreBar();
+  $("fAll").setAttribute("aria-pressed",st.filter==="all");$("fDance").setAttribute("aria-pressed",st.filter==="dance");
+  $("mPrac").setAttribute("aria-pressed",st.mode==="prac");$("mStudy").setAttribute("aria-pressed",st.mode==="study");
+  const y=YEARS.find(y=>y.id===st.year);
+  if(!y.ready){$("status").textContent="";$("view").innerHTML=`<div class="empty">${esc(y.label)} — এই বছরের প্রশ্ন, বাংলা অনুবাদ ও উত্তর তৈরি হচ্ছে। আপাতত অন্য বছর বেছে নিন।</div>`;return}
+  if(!data){$("view").innerHTML=`<div class="empty">ডেটা লোড করা যায়নি। পেজটি আবার খুলুন।</div>`;return}
+  const secs=data.sections.map(s=>s.bn).join(", ");
+  $("status").textContent=`${data.label} · এখন আছে: ${secs}`+(st.filter==="all"&&!data.full?" · পুরো প্রশ্নপত্রের বাকি অংশ যোগ হচ্ছে":"");
+  if(!list.length){$("view").innerHTML=`<div class="empty">এই বাছাইয়ে কোনো প্রশ্ন নেই।</div>`;return}
+  st.mode==="prac"?renderPrac():renderStudy();saveUI();
+}
+function renderPrac(){
+  const it=list[st.idx],chosen=answers[it.key];
+  const grid=list.map((x,i)=>{const a=answers[x.key];let c="";if(a!=null&&x.q.a!=null)c=a===x.q.a?"c":"w";return `<button data-g="${i}" class="${c} ${i===st.idx?"cur":""}" aria-label="প্রশ্ন ${x.q.n}">${x.q.n}</button>`}).join("");
+  const done=chosen!=null;
+  const opts=it.q.en.o.map((_,i)=>{let cls="";if(done){if(it.q.a===i+1)cls="ok";else if(chosen===i+1)cls="bad"}return optBtn(it,i,cls,done)}).join("");
+  $("view").innerHTML=`<div class="tools"><button id="retry">শুধু ভুলগুলো আবার</button><button id="reset">এই বছরের উত্তর মুছুন</button></div>
+  <nav class="grid" aria-label="প্রশ্ন তালিকা">${grid}</nav>
+  <article class="card">${head(it)}${passageHTML(it)}${qBody(it)}<div class="opts">${opts}</div>${done?resHTML(it,chosen):""}
+  <div class="nav"><button id="prev" ${st.idx?"":"disabled"}>← আগের</button><button class="pri" id="next" ${st.idx<list.length-1?"":"disabled"}>পরের →</button></div></article>`;
+}
+function renderStudy(){
+  const term=(st.q||"").toLowerCase();
+  let last=null,out=[];
+  for(const it of list){
+    if(term&&!(it.q.en.q+it.q.bn.q+it.q.en.o.join(" ")+it.q.bn.o.join(" ")).toLowerCase().includes(term))continue;
+    if(last!==it.s.id){out.push(`<h2 class="sec-h">${esc(it.s.bn)}</h2>`);last=it.s.id}
+    const opts=it.q.en.o.map((_,i)=>optBtn(it,i,it.q.a===i+1?"ok":"",true)).join("");
+    out.push(`<article class="card">${head(it)}${passageHTML(it)}${qBody(it)}<div class="opts">${opts}</div><div class="ans">${it.q.a==null?resHTML(it,null):`<div class="res ok"><b>সঠিক উত্তর · Answer: (${it.q.a}) ${esc(it.q.en.o[it.q.a-1])} / ${esc(it.q.bn.o[it.q.a-1])}</b>${esc(it.q.note.bn)}<br>${esc(it.q.note.en)}</div>`}</div></article>`);
+  }
+  $("view").innerHTML=`<div class="tools"><input id="find" type="search" placeholder="প্রশ্ন খুঁজুন… / Search" value="${esc(st.q||"")}"></div><div class="study">${out.join("")||'<div class="empty">কিছু পাওয়া যায়নি।</div>'}</div>`;
+}
+$("view").addEventListener("click",e=>{
+  const o=e.target.closest(".opt");
+  if(o&&!o.disabled&&st.mode==="prac"){const it=list[st.idx];answers[it.key]=+o.dataset.i;saveAns();render();return}
+  const g=e.target.closest("[data-g]");if(g){st.idx=+g.dataset.g;render();return}
+  if(e.target.id==="prev"&&st.idx>0){st.idx--;render();scrollTo({top:0})}
+  if(e.target.id==="next"&&st.idx<list.length-1){st.idx++;render();scrollTo({top:0})}
+  if(e.target.id==="reset"){answers={};saveAns();st.idx=0;render()}
+  if(e.target.id==="retry"){const i=list.findIndex(x=>answers[x.key]!=null&&x.q.a!=null&&answers[x.key]!==x.q.a);
+    for(const x of list)if(answers[x.key]!=null&&x.q.a!=null&&answers[x.key]!==x.q.a)delete answers[x.key];
+    saveAns();if(i>=0)st.idx=i;render()}
+});
+$("view").addEventListener("input",e=>{if(e.target.id==="find"){st.q=e.target.value;const p=e.target.selectionStart;renderStudy();const f=$("find");f.focus();f.setSelectionRange(p,p)}});
+document.addEventListener("keydown",e=>{
+  if(st.mode!=="prac"||e.target.tagName==="INPUT"||e.target.tagName==="SELECT")return;
+  if(e.key==="ArrowRight"&&st.idx<list.length-1){st.idx++;render()}
+  if(e.key==="ArrowLeft"&&st.idx>0){st.idx--;render()}
+  if(/^[1-4]$/.test(e.key)&&list[st.idx]&&answers[list[st.idx].key]==null){answers[list[st.idx].key]=+e.key;saveAns();render()}
+});
+$("yr").addEventListener("change",e=>{st.year=e.target.value;st.idx=0;loadYear()});
+$("fAll").onclick=()=>{st.filter="all";st.idx=0;build();render()};
+$("fDance").onclick=()=>{st.filter="dance";st.idx=0;build();render()};
+$("mPrac").onclick=()=>{st.mode="prac";render()};
+$("mStudy").onclick=()=>{st.mode="study";render()};
+loadYear();
+}
+</script>
+</body>
+</html>
